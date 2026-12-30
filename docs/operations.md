@@ -69,5 +69,26 @@ $json = JsonPatch::applyJson(
 
 `applyJson()` decodes JSON into associative arrays and returns compact JSON
 with unescaped Unicode and slashes. Invalid JSON and a non-list patch raise
-`JsonPatchException`. See [Errors](errors.md) for the failure categories and
-recovery boundaries shared by array and JSON-string entry points.
+`JsonPatchException`.
+
+## Apply a patch safely
+
+`JsonPatch::validate()` checks the operation structure. Apply the patch to
+the current document to check the paths and test values. Store the returned
+document only after all operations succeed. The input stays unchanged.
+
+| Exception | Meaning |
+| --- | --- |
+| `InvalidOperationException` | An operation is unsupported, malformed, or uses an invalid list index. |
+| `PathNotFoundException` | A required object member or list item does not exist. |
+| `TypeMismatchException` | A pointer crosses a value that is not the required container type. |
+| `TestFailedException` | A `test` operation did not match the current value. |
+| `JsonPatchException` | Invalid JSON, an invalid JSON Pointer, an invalid patch list, or another shared package boundary failed. |
+
+Every specific exception extends `JsonPatchException`. Error messages include
+the operation index or path when that context exists.
+
+Check the operation index and pointer before retrying. Create a missing
+parent container first. If a `test` detects a concurrent change, reload
+the current document or reject the update. Dropping the test could
+overwrite someone else's edit.

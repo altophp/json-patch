@@ -26,4 +26,3 @@ and conflict resolution remain application responsibilities.
 - [Operations](operations.md)
 - [Pointers](pointers.md)
 - [Diffing](diffing.md)
-- [Errors](errors.md)
