@@ -78,7 +78,6 @@ the preceding one. The example prints:
 - [Operations](docs/operations.md)
 - [Pointers](docs/pointers.md)
 - [Diffing](docs/diffing.md)
-- [Errors](docs/errors.md)
 
 The [documentation index](docs/index.md) lists these pages in site navigation
 order.
@@ -98,7 +97,7 @@ order.
 
 Use `JsonPatch::applyJson()` to work directly with JSON strings. Read
 [Operations](docs/operations.md) for ordered semantics, validation, and JSON
-handling. [Errors](docs/errors.md) covers runtime failures and recovery.
+handling. See [Applying a patch](docs/operations.md#apply-a-patch-safely) for retry guidance.
 
 ## Generating Patches
 
